@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive OS-Style Developer Portfolio - Student & AI Collaborator.">
+  <title>Developer OS | Interactive Portfolio</title>
+  <!-- Google Fonts: Space Grotesk & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Classic PC BIOS Boot Screen -->
+  <div id="boot-screen" class="boot-screen">
+    <div class="bios-info">
+      <p class="bios-line">AMIBIOS (C) 2026 Developer OS Core.</p>
+      <p class="bios-line">CPU : AI-Supercharged Core @ 4.80GHz</p>
+      <p class="bios-line">RAM : 64GB Virtual Learning Buffer... OK</p>
+      <p class="bios-line">STORAGE : GitHub Cloud Core Secure Link... OK</p>
+      <p class="bios-line font-accent">----------------------------------------</p>
+      <p class="bios-line prompt-blink">&gt; INITIALIZING PORTFOLIO OS...</p>
+    </div>
+    <div class="boot-prompt-container">
+      <div class="boot-spinner"></div>
+      <p class="boot-prompt-text">[ PRESS ANY KEY OR CLICK TO BOOT ]</p>
+    </div>
+  </div>
+
+  <!-- Premium OS Background Wallpaper -->
+  <div class="os-wallpaper">
+    <div class="wallpaper-blob blob-1"></div>
+    <div class="wallpaper-blob blob-2"></div>
+    <div class="wallpaper-blob blob-3"></div>
+  </div>
+
+  <!-- Top Menu Bar (macOS style) -->
+  <header class="top-menu-bar">
+    <div class="menu-left">
+      <span class="menu-logo"></span>
+      <span class="menu-app-name" id="active-app-indicator">Finder</span>
+      <div class="menu-dropdowns">
+        <div class="menu-item-container">
+          <span class="menu-trigger">File</span>
+          <div class="dropdown-menu">
+            <div class="dropdown-option" onclick="openWindow('window-projects')">📁 Open Finder</div>
+            <div class="dropdown-option" onclick="openWindow('window-about')">📄 Open About Me</div>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-option" onclick="closeAllWindows()">🧹 Close All Windows</div>
+          </div>
+        </div>
+        
+        <div class="menu-item-container">
+          <span class="menu-trigger">Window</span>
+          <div class="dropdown-menu">
+            <div class="dropdown-option" onclick="openWindow('window-about')">👤 about_me.txt</div>
+            <div class="dropdown-option" onclick="openWindow('window-skills')">⚡ skills_console.app</div>
+            <div class="dropdown-option" onclick="openWindow('window-projects')">📂 project_vault</div>
+            <div class="dropdown-option" onclick="openWindow('window-certificates')">🏆 certificates.pdf</div>
+            <div class="dropdown-option" onclick="openWindow('window-mail')">📞 contacts.app</div>
+          </div>
+        </div>
+
+        <div class="menu-item-container">
+          <span class="menu-trigger">Help</span>
+          <div class="dropdown-menu">
+            <div class="dropdown-option" onclick="triggerOSRestart()">🖥️ Restart OS</div>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-option" onclick="openWindow('window-help')">ℹ️ System Help</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-right">
+      <span class="system-status">🟢 Internships Open</span>
+      <span class="menu-wifi">📶</span>
+      <span class="menu-battery">🔋 100%</span>
+      <span class="menu-time" id="live-time">10:00 AM</span>
+    </div>
+  </header>
+
+  <!-- Desktop Grid for Icons -->
+  <main class="desktop-area" id="desktop">
+    
+    <!-- Icon: About Me -->
+    <div class="desktop-icon" data-target="window-about">
+      <div class="icon-image text-file-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
+      </div>
+      <span class="icon-label">about_me.txt</span>
+    </div>
+
+    <!-- Icon: Skills Panel -->
+    <div class="desktop-icon" data-target="window-skills">
+      <div class="icon-image settings-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+          <line x1="8" y1="21" x2="16" y2="21"></line>
+          <line x1="12" y1="17" x2="12" y2="21"></line>
+        </svg>
+      </div>
+      <span class="icon-label">skills_console.app</span>
+    </div>
+
+    <!-- Icon: Projects Vault -->
+    <div class="desktop-icon" data-target="window-projects">
+      <div class="icon-image folder-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+        </svg>
+      </div>
+      <span class="icon-label">project_vault</span>
+    </div>
+
+    <!-- Icon: Certificates -->
+    <div class="desktop-icon" data-target="window-certificates">
+      <div class="icon-image certs-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+        </svg>
+      </div>
+      <span class="icon-label">certificates.pdf</span>
+    </div>
+
+    <!-- Icon: Contact Info -->
+    <div class="desktop-icon" data-target="window-mail">
+      <div class="icon-image" style="color: #FF5E5B;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+      </div>
+      <span class="icon-label">contacts.app</span>
+    </div>
+
+  </main>
+
+  <!-- FLOATING WINDOWS LAYER -->
+  
+  <!-- Window 1: About Me -->
+  <div class="os-window active-window" id="window-about" style="top: 15%; left: 10%; width: 550px; height: 380px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <span class="btn-close" onclick="closeWindow('window-about')"></span>
+        <span class="btn-minimize" onclick="minimizeWindow('window-about')"></span>
+        <span class="btn-maximize"></span>
+      </div>
+      <span class="window-title">about_me.txt - TextEdit</span>
+    </div>
+    <div class="window-body text-edit-body">
+      <p class="about-p" style="font-weight: 700; font-size: 1.15rem; color: var(--color-cyan); margin-bottom: 12px; font-family: var(--font-header);">
+        JUSTINE RAIN SOMERA
+      </p>
+      <p class="about-p">
+        I'm a fast learner and can adapt on the run. Handling stress depends on the situation, but I always put in my best effort.
+      </p>
+      <p class="about-p">
+        I'm still in the process of learning and expanding my skillset, so please don't expect too much just yet. However, I'm eager to contribute and will help in any way I can with what I know.
+      </p>
+      <div style="margin-top: 24px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+        <a href="resume.pdf" class="btn btn-primary" target="_blank" download="Justine_Rain_Somera_CV.pdf" style="padding: 8px 16px; font-size: 0.8rem; border-radius: 8px; text-decoration: none;">📄 Download CV (PDF)</a>
+        <span style="font-size: 0.8rem; color: var(--text-dim); font-family: var(--font-mono);">procyonproc@gmail.com</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Window 2: Skills Console -->
+  <div class="os-window" id="window-skills" style="top: 15%; left: 26%; width: 680px; height: 600px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <span class="btn-close" onclick="closeWindow('window-skills')"></span>
+        <span class="btn-minimize" onclick="minimizeWindow('window-skills')"></span>
+        <span class="btn-maximize"></span>
+      </div>
+      <span class="window-title">skills_console.app - Control Panel</span>
+    </div>
+    <div class="window-body skills-body">
+      <h3 class="panel-heading">⚡ Active Engineering Stack</h3>
+      
+      <!-- AI Multiplier Panel (Placed at the top!) -->
+      <div class="ai-supercharger-panel">
+        <div class="panel-flex-header">
+          <div class="badge-tag">SYSTEM AMPLIFIER</div>
+          
+          <!-- Sleek Neon Toggle Switch -->
+          <label class="switch-container">
+            <input type="checkbox" id="amplifier-toggle" onchange="toggleAmplifier(this)">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+        <h4>🧠 The AI Supercharger (My Multiplier)</h4>
+        <p class="amplifier-instruction" data-normal="Toggle the switch to activate AI-supercharged proficiency levels and unlock unlimited potential.">Toggle the switch to activate AI-supercharged proficiency levels and unlock unlimited potential.</p>
+      </div>
+
+      <!-- Skills Grid (Placed below the panel!) -->
+      <div class="skills-grid">
+        
+        <!-- Skill Card: AI -->
+        <div class="skill-tile highlight-secondary" data-skill="ai">
+          <div class="tile-header">
+            <span>🤖 AI (GenAI/Agentic/Gemini API)</span>
+            <span class="rating-badge">+++</span>
+          </div>
+          <div class="indicator-dots">
+            <span class="dot overcharged"></span>
+            <span class="dot overcharged"></span>
+            <span class="dot overcharged"></span>
+          </div>
+          <p class="skill-desc">
+            I can utilize AI and build anything, fill in skill gaps, and boost speed and efficiency.
+          </p>
+        </div>
+
+        <!-- Skill Card: C# -->
+        <div class="skill-tile" data-skill="csharp">
+          <div class="tile-header">
+            <span>🎮 C# & Windows Forms/WPF</span>
+            <span class="rating-badge">+-</span>
+          </div>
+          <div class="indicator-dots">
+            <span class="dot full"></span>
+            <span class="dot half"></span>
+            <span class="dot"></span>
+          </div>
+          <p class="skill-desc">
+            Can understand basic syntax, methods, and Forms.
+          </p>
+        </div>
+
+        <!-- Skill Card: Java -->
+        <div class="skill-tile" data-skill="java">
+          <div class="tile-header">
+            <span>☕ Java & OOP Backend</span>
+            <span class="rating-badge">+-</span>
+          </div>
+          <div class="indicator-dots">
+            <span class="dot full"></span>
+            <span class="dot half"></span>
+            <span class="dot"></span>
+          </div>
+          <p class="skill-desc">
+            Same with C#; can understand OOP and build basic GUI forms.
+          </p>
+        </div>
+
+        <!-- Skill Card: SQL Server -->
+        <div class="skill-tile" data-skill="sql">
+          <div class="tile-header">
+            <span>💾 SQL Server / JDBC</span>
+            <span class="rating-badge">+-</span>
+          </div>
+          <div class="indicator-dots">
+            <span class="dot full"></span>
+            <span class="dot half"></span>
+            <span class="dot"></span>
+          </div>
+          <p class="skill-desc">
+            Can build databases and connect them to C# and Java.
+          </p>
+        </div>
+
+        <!-- Skill Card: Luau (Roblox Scripting) -->
+        <div class="skill-tile" data-skill="luau">
+          <div class="tile-header">
+            <span>🎨 Luau & Roblox Studio</span>
+            <span class="rating-badge">+-</span>
+          </div>
+          <div class="indicator-dots">
+            <span class="dot full"></span>
+            <span class="dot half"></span>
+            <span class="dot"></span>
+          </div>
+          <p class="skill-desc">
+            I can build games in Roblox using this.
+          </p>
+        </div>
+
+        <!-- Skill Card: Python -->
+        <div class="skill-tile" data-skill="python">
+          <div class="tile-header">
+            <span>🐍 Python Automation</span>
+            <span class="rating-badge">-</span>
+          </div>
+          <div class="indicator-dots">
+            <span class="dot half"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <p class="skill-desc">
+            Can do basic things and know basic Python syntax.
+          </p>
+        </div>
+
+        <!-- Skill Card: Arduino -->
+        <div class="skill-tile" data-skill="arduino">
+          <div class="tile-header">
+            <span>🔌 Arduino / IoT</span>
+            <span class="rating-badge">-</span>
+          </div>
+          <div class="indicator-dots">
+            <span class="dot half"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <p class="skill-desc">
+            Can do basic motor control using motor controllers and Bluetooth modules.
+          </p>
+        </div>
+
+        <!-- Skill Card: HTML & CSS -->
+        <div class="skill-tile" data-skill="htmlcss">
+          <div class="tile-header">
+            <span>🌐 HTML5 & CSS3 layouts</span>
+            <span class="rating-badge">-</span>
+          </div>
+          <div class="indicator-dots">
+            <span class="dot half"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <p class="skill-desc">
+            Even though I don't aim to be a web dev or web designer, I can still use it, but slowly.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Window 3: Projects Vault -->
+  <div class="os-window" id="window-projects" style="top: 25%; left: 20%; width: 660px; height: 420px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <span class="btn-close" onclick="closeWindow('window-projects')"></span>
+        <span class="btn-minimize" onclick="minimizeWindow('window-projects')"></span>
+        <span class="btn-maximize"></span>
+      </div>
+      <span class="window-title">project_vault - File Explorer</span>
+    </div>
+    <div class="window-body projects-body">
+      <div class="sidebar-mock">
+        <div class="sidebar-section">Favorites</div>
+        <div class="sidebar-item active">📁 Quick Access</div>
+        <div class="sidebar-item">💾 Local Disk (C:)</div>
+        <div class="sidebar-item">🌐 GitHub Remotes</div>
+      </div>
+      <div class="files-viewer">
+        
+        <!-- Project 1: Competition Entry -->
+        <div class="project-folder-card">
+          <div class="folder-graphic">🏆</div>
+          <div class="folder-details">
+            <h4>Build_IT_Windows_App</h4>
+            <span class="tech-labels">C# • WinForms • SQL Server</span>
+            <p>3rd Place Winning developer entry in the STI College 'Build IT' Software Solutions competition.</p>
+            <div class="folder-links">
+              <span style="font-size: 0.75rem; color: var(--color-cyan); font-weight: 600;">📁 Competition Entry</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Staging -->
+        <div class="project-folder-card" style="opacity: 0.75;">
+          <div class="folder-graphic">⚙️</div>
+          <div class="folder-details">
+            <h4>Project_Lab_Staging</h4>
+            <span class="tech-labels">System Staging</span>
+            <p>Active development directory. New application logs and source repositories will be linked here upon staging completion.</p>
+            <div class="folder-links">
+              <span style="font-size: 0.75rem; color: var(--text-dim); font-style: italic;">🟢 Loading soon...</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Window 4: Certificates PDF View -->
+  <div class="os-window" id="window-certificates" style="top: 18%; left: 40%; width: 580px; height: 400px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <span class="btn-close" onclick="closeWindow('window-certificates')"></span>
+        <span class="btn-minimize" onclick="minimizeWindow('window-certificates')"></span>
+        <span class="btn-maximize"></span>
+      </div>
+      <span class="window-title">certificates.pdf - Document Viewer</span>
+    </div>
+    <div class="window-body pdf-body">
+      <!-- School section -->
+      <div class="academics-pane">
+        <h3>🎓 Academic Institution</h3>
+        <p class="school-title">B.S. in Information Technology</p>
+        <p class="school-dates">STI College Muñoz-EDSA • Class of 2028 (Expected)</p>
+        <div class="coursework-badges">
+          <span>Data Structures</span>
+          <span>OOP (Java / C#)</span>
+          <span>Database Systems</span>
+          <span>Roblox Luau</span>
+          <span>Gemini API</span>
+        </div>
+      </div>
+      
+      <!-- Certificates list -->
+      <div class="certificates-pane">
+        <h3>📜 Verified Credentials & Achievements</h3>
+        <div class="pdf-cert-card">
+          <div class="pdf-cert-meta">
+            <h4>3rd Place Winner - "Build IT" Dev Competition</h4>
+            <span>STI College Muñoz-EDSA • May 2026</span>
+          </div>
+          <span style="font-size: 0.75rem; font-weight: 700; color: var(--color-cyan);">🏆 Windows App Dev</span>
+        </div>
+        <div class="pdf-cert-card">
+          <div class="pdf-cert-meta">
+            <h4>Ignite Philippines Certificate of Completion</h4>
+            <span>Wadhwani Foundation • April 2026</span>
+          </div>
+          <a href="wadhwani_cert.pdf" class="btn-verify" target="_blank" style="font-size: 0.75rem; font-weight: 700; color: var(--color-cyan); text-decoration: none;">View Cert ↗</a>
+        </div>
+        <div class="pdf-cert-card">
+          <div class="pdf-cert-meta">
+            <h4>Certificate of Participation - Software Solutions</h4>
+            <span>Build IT Competition • May 2026</span>
+          </div>
+          <span style="font-size: 0.75rem; font-weight: 700; color: var(--color-purple);">✔ Participant</span>
+        </div>
+        <div class="pdf-cert-card">
+          <div class="pdf-cert-meta">
+            <h4>Senior High School Diploma (ICT Track)</h4>
+            <span>STI College Muñoz-EDSA • Graduated 2024</span>
+          </div>
+          <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-dim);">🎓 ICT Honors</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Window 5: Interactive Contact Info Card -->
+  <div class="os-window" id="window-mail" style="top: 28%; left: 22%; width: 500px; height: 360px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <span class="btn-close" onclick="closeWindow('window-mail')"></span>
+        <span class="btn-minimize" onclick="minimizeWindow('window-mail')"></span>
+        <span class="btn-maximize"></span>
+      </div>
+      <span class="window-title">contacts.app - Contact Directory</span>
+    </div>
+    <div class="window-body mail-body" style="padding: 0;">
+      <div class="contact-card-container">
+        
+        <div class="contact-profile-header">
+          <div class="contact-avatar">JS</div>
+          <h4 class="contact-name">Justine Rain Somera</h4>
+          <p class="contact-subtitle">STI College Muñoz-EDSA • IT Student</p>
+        </div>
+
+        <div class="contact-items-list">
+          
+          <!-- Email Row -->
+          <div class="contact-row-item">
+            <div class="contact-row-left">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div class="contact-item-details">
+                <span class="contact-item-label">Gmail</span>
+                <span class="contact-item-value" id="email-value">procyonproc@gmail.com</span>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="contact-action-btn" onclick="copyContact('email-value', this)">📋 Copy</button>
+              <a href="mailto:procyonproc@gmail.com" class="contact-action-btn">✉ Email</a>
+            </div>
+          </div>
+
+          <!-- Phone Row -->
+          <div class="contact-row-item">
+            <div class="contact-row-left">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </div>
+              <div class="contact-item-details">
+                <span class="contact-item-label">Contact Number</span>
+                <span class="contact-item-value" id="phone-value">+63 951 061 0886</span>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="contact-action-btn" onclick="copyContact('phone-value', this)">📋 Copy</button>
+              <a href="tel:+639510610886" class="contact-action-btn">📞 Call</a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Window 6: Interactive Help Guide -->
+  <div class="os-window" id="window-help" style="top: 22%; left: 28%; width: 450px; height: 300px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <span class="btn-close" onclick="closeWindow('window-help')"></span>
+        <span class="btn-minimize" onclick="minimizeWindow('window-help')"></span>
+        <span class="btn-maximize"></span>
+      </div>
+      <span class="window-title">system_guide.txt - Manual</span>
+    </div>
+    <div class="window-body text-edit-body" style="font-size: 0.85rem; line-height: 1.6; padding: 20px;">
+      <h4 style="color: var(--color-cyan); margin-bottom: 12px; font-family: var(--font-header); font-size: 1rem;">🖥️ Developer OS User Guide</h4>
+      <p style="margin-bottom: 10px; color: var(--text-bright);">Here is how to interact with Justine's Desktop Portfolio:</p>
+      <ul style="margin-left: 20px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 6px; color: var(--text-main);">
+        <li>📂 <strong>Desktop Shortcuts</strong>: Double-click desktop icons to open windows.</li>
+        <li>🎛️ <strong>Window Manipulation</strong>: Drag window headers to move, drag bottom-right corner to resize.</li>
+        <li>⚡ <strong>AI Supercharger</strong>: Toggle the <strong>System Amplifier</strong> in the skills console to boost ratings!</li>
+        <li>📞 <strong>Contacts App</strong>: Copy credentials dynamically or call/email directly.</li>
+      </ul>
+      <p style="font-size: 0.75rem; color: var(--text-dim); border-top: 1px solid rgba(255,255,255,0.06); padding-top: 10px; margin-top: 6px;">
+        OS Core: Vanilla HTML5 • CSS Grid/Flexbox • ES6 JS
+      </p>
+    </div>
+  </div>
+
+  <!-- macOS-Style Interactive DOCK -->
+  <nav class="os-dock-container">
+    <div class="os-dock">
+      
+      <div class="dock-item" data-target="window-about" title="About Me">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="dock-svg">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+        </svg>
+        <span class="dock-indicator" id="ind-window-about"></span>
+      </div>
+
+      <div class="dock-item" data-target="window-skills" title="Skills Console">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="dock-svg">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+          <line x1="8" y1="21" x2="16" y2="21"></line>
+        </svg>
+        <span class="dock-indicator" id="ind-window-skills"></span>
+      </div>
+
+      <div class="dock-item" data-target="window-projects" title="Projects Vault">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="dock-svg">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="dock-indicator" id="ind-window-projects"></span>
+      </div>
+
+      <div class="dock-item" data-target="window-certificates" title="Certificates">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="dock-svg">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25"></path>
+        </svg>
+        <span class="dock-indicator" id="ind-window-certificates"></span>
+      </div>
+
+      <div class="dock-item" data-target="window-mail" title="Contacts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="dock-svg">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+        <span class="dock-indicator" id="ind-window-mail"></span>
+      </div>
+
+    </div>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
